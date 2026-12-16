@@ -49,7 +49,7 @@
   /* reveal blocks as they scroll into view */
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     var sel='.stats li,.steps li,.values li,.timeline li,.cats > li,.about > *,.project,.more-work,.quote blockquote,.site-foot';
-    var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return !el.classList.contains('cut') && el.getBoundingClientRect().top>window.innerHeight*0.9;});
+    var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.9;});
     if(els.length){
       document.documentElement.classList.add('js-reveal');
       els.forEach(function(el){

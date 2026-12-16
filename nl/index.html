@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;700;800&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2026-12-16o">
+<link rel="stylesheet" href="../styles.css?v=2026-12-16t">
 </head>
 <body>
 <div class="wrap">
@@ -64,7 +64,6 @@
   </section>
 
   <section class="work" id="work">
-    <img class="cut on-line cut-chairs" src="../images/cut-chairs.webp" alt="" aria-hidden="true">
     <h2 class="section">Werk</h2>
     <p>Kies een soort evenement om de projecten, mijn rol en foto&#x27;s te bekijken.</p>
     <ul class="cats four">
@@ -112,7 +111,6 @@
   </section>
 
   <section class="how">
-    <img class="cut on-line cut-spray" src="../images/cut-spray.webp" alt="" aria-hidden="true" loading="lazy">
     <h2 class="section">Hoe ik werk</h2>
     <p class="intro">Elk evenement is anders, maar mijn aanpak is altijd hetzelfde: vijf stappen, van de eerste vraag tot de laatste evaluatie.</p>
     <ol class="steps">
@@ -125,7 +123,7 @@
   </section>
 
   <section class="about" id="about">
-    <div class="crowd"><img src="../images/crowd.jpg" alt="Publiek bij Sound of Alkmaar" loading="lazy"><img class="cut cut-guitar" src="../images/cut-guitar.webp" alt="" aria-hidden="true" loading="lazy" data-speed="0.07" data-base="rotate(-8deg)"></div>
+    <div class="crowd"><img src="../images/crowd.jpg" alt="Publiek bij Sound of Alkmaar" loading="lazy"></div>
     <div>
       <h2 class="section">Over mij</h2>
       <p>Ik ben eventproducent met een sterke interesse in kunst en cultuur, en oprichter van mijn eigen eventbedrijf, Melanievl. Ik zit in het laatste jaar van mijn bachelor Leisure &amp; Events Management en wil uitgroeien tot iemand die projecten met echte maatschappelijke impact leidt.</p>
@@ -133,10 +131,15 @@
     </div>
   </section>
 
+  <section class="big-cta">
+    <p class="bc-kicker">Werk je aan een programma, festival of evenement?</p>
+    <h2 class="bc-title">Laten we iets maken dat mensen bijblijft.</h2>
+    <a class="bc-mail" href="mailto:m.d.vl@outlook.com">m.d.vl@outlook.com <span aria-hidden="true">&#8599;</span></a>
+  </section>
+
   <footer class="site-foot" id="contact">
     <div class="foot-intro">
       <h2>Contact</h2>
-      <p>Werk je aan een programma, festival of evenement en zoek je een producent? Ik hoor graag van je.</p>
     </div>
     <dl class="biz-info">
       <div><dt>Bedrijf</dt><dd>Melanievl</dd></div>
@@ -150,7 +153,7 @@
   </footer>
 </div>
 
-<dialog id="lightbox" aria-label="Fotoviewer" data-enlarge="Foto vergroten: ">
+<dialog id="lightbox" data-lenis-prevent aria-label="Fotoviewer" data-enlarge="Foto vergroten: ">
   <div class="lb">
     <img alt="">
     <button class="close" type="button">Sluiten</button>
@@ -159,6 +162,8 @@
     <p class="count"></p>
   </div>
 </dialog>
-<script src="../main.js?v=2026-12-16d"></script>
+<script src="../main.js?v=2026-12-16e"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../fx.js?v=2"></script>
 </body>
 </html>

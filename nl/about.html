@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;700;800&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2026-12-16o">
+<link rel="stylesheet" href="../styles.css?v=2026-12-16t">
 </head>
 <body>
 <div class="wrap">
@@ -53,8 +53,7 @@
     </div>
   </header>
 
-  <section class="about about-page has-floor">
-    <img class="cut on-floor cut-sofa" src="../images/cut-sofa.webp" alt="" aria-hidden="true" loading="lazy">
+  <section class="about about-page">
     <div><h2 class="section">Mijn verhaal</h2></div>
     <div>
       <p>Ik ben eventproducent met een sterke interesse in kunst en cultuur. De afgelopen jaren werkte ik aan festivals, congressen, games, buurtevenementen en een programma van drie maanden voor jonge kunstenaars.</p>
@@ -121,10 +120,15 @@
     </blockquote>
   </section>
 
+  <section class="big-cta">
+    <p class="bc-kicker">Werk je aan een programma, festival of evenement?</p>
+    <h2 class="bc-title">Laten we iets maken dat mensen bijblijft.</h2>
+    <a class="bc-mail" href="mailto:m.d.vl@outlook.com">m.d.vl@outlook.com <span aria-hidden="true">&#8599;</span></a>
+  </section>
+
   <footer class="site-foot" id="contact">
     <div class="foot-intro">
       <h2>Contact</h2>
-      <p>Werk je aan een programma, festival of evenement en zoek je een producent? Ik hoor graag van je.</p>
     </div>
     <dl class="biz-info">
       <div><dt>Bedrijf</dt><dd>Melanievl</dd></div>
@@ -138,7 +142,7 @@
   </footer>
 </div>
 
-<dialog id="lightbox" aria-label="Fotoviewer" data-enlarge="Foto vergroten: ">
+<dialog id="lightbox" data-lenis-prevent aria-label="Fotoviewer" data-enlarge="Foto vergroten: ">
   <div class="lb">
     <img alt="">
     <button class="close" type="button">Sluiten</button>
@@ -147,6 +151,8 @@
     <p class="count"></p>
   </div>
 </dialog>
-<script src="../main.js?v=2026-12-16d"></script>
+<script src="../main.js?v=2026-12-16e"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../fx.js?v=2"></script>
 </body>
 </html>
