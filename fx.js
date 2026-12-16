@@ -64,8 +64,6 @@
   };
   document.querySelectorAll('h2.section,.page-head h1,.project > header h2,.more-work h2,.big-cta .bc-title').forEach(wrapLine);
 
-  /* ---------- image wipes ---------- */
-  document.querySelectorAll('.stage > button:not(.more),.cat .photo,.about .crowd > img:first-child,.head-art .ph,.portrait > img:not(.cut)').forEach(function(el){el.classList.add('wipe');});
 
   /* ---------- one observer for all reveals ---------- */
   /* clipped elements have no visible area, so we watch their parent instead */
@@ -75,8 +73,8 @@
     (watch.get(e.target)||[]).forEach(function(el){el.classList.add('in');if(el.matches('.stats strong'))count(el);});
     watch.delete(e.target);io.unobserve(e.target);
   });},{rootMargin:'0px 0px -6% 0px',threshold:0});
-  document.querySelectorAll('.mask-up,.wipe,.stats strong').forEach(function(el){
-    var host=el.classList.contains('wipe')?el.parentElement:el;
+  document.querySelectorAll('.mask-up,.stats strong').forEach(function(el){
+    var host=el;
     if(!watch.has(host)){watch.set(host,[]);io.observe(host);}
     watch.get(host).push(el);
   });
@@ -115,24 +113,42 @@
     setTimeout(function(){location.href=a.href;},520);
   });
 
+  /* ---------- header hides on the way down, returns on the way up; progress line ---------- */
+  var nav=document.querySelector('.nav'), bar=document.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  var lastY=window.scrollY;
+  var onScroll=function(){
+    var yv=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?yv/max:0)+')';
+    if(nav){
+      root.classList.toggle('nav-solid',yv>40);
+      if(yv>lastY+4&&yv>200) root.classList.add('nav-hide'); else if(yv<lastY-4) root.classList.remove('nav-hide');
+    }
+    lastY=yv;
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
   if(!fine) return;
 
-  /* ---------- custom cursor ---------- */
-  var cur=document.createElement('div');cur.className='cursor';cur.setAttribute('aria-hidden','true');
-  cur.innerHTML='<span></span>';document.body.appendChild(cur);
-  var lab=cur.firstChild, x=-100,y=-100,cx=-100,cy=-100;
-  window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;},{passive:true});
-  (function loop(){cx+=(x-cx)*0.2;cy+=(y-cy)*0.2;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop);})();
-  var setState=function(cls,text){cur.className='cursor '+(cls||'');lab.textContent=text||'';};
+  /* ---------- custom cursor: a small dot with a ring that follows softly ---------- */
+  var dot=document.createElement('div');dot.className='c-dot';dot.setAttribute('aria-hidden','true');
+  var ring=document.createElement('div');ring.className='c-ring';ring.setAttribute('aria-hidden','true');ring.innerHTML='<span></span>';
+  document.body.appendChild(ring);document.body.appendChild(dot);
+  var lab=ring.firstChild,x=-200,y=-200,rx=-200,ry=-200,seen=false;
+  window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;
+    if(!seen){seen=true;rx=x;ry=y;root.classList.add('cursor-on');}
+    dot.style.transform='translate('+x+'px,'+y+'px)';},{passive:true});
+  (function loop(){rx+=(x-rx)*0.16;ry+=(y-ry)*0.16;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop);})();
+  var state=function(cls,text,color){ring.className='c-ring '+(cls||'');lab.textContent=text||'';ring.style.setProperty('--rc',color||'');};
   document.addEventListener('mouseover',function(e){
-    var t=e.target;
-    if(t.closest('.stage button,.all')) setState('big',isNL?'Bekijk':'View');
-    else if(t.closest('.cat')) setState('big',isNL?'Open':'Open');
-    else if(t.closest('a,button')) setState('link');
-    else setState('');
+    var t=e.target, host=t.closest('[style*="--c"]'), c=host?getComputedStyle(host).getPropertyValue('--c').trim():'';
+    if(t.closest('.stage button,.all')) state('view',isNL?'Bekijk':'View',c);
+    else if(t.closest('.cat')) state('view',isNL?'Open':'Open',c);
+    else if(t.closest('a,button')) state('link','',c);
+    else state('');
   });
-  document.addEventListener('mouseleave',function(){cur.classList.add('gone');});
-  document.addEventListener('mouseenter',function(){cur.classList.remove('gone');});
+  document.addEventListener('mousedown',function(){ring.classList.add('press');});
+  document.addEventListener('mouseup',function(){ring.classList.remove('press');});
+  document.documentElement.addEventListener('mouseleave',function(){root.classList.remove('cursor-on');seen=false;});
 
   /* ---------- magnetic buttons ---------- */
   document.querySelectorAll('.btn,.big-cta .bc-mail').forEach(function(b){
@@ -142,10 +158,9 @@
 
   /* ---------- tile tilt ---------- */
   document.querySelectorAll('.cat').forEach(function(c){
-    var ph=c.querySelector('.photo');
     c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-      c.style.transform='perspective(900px) rotateY('+(px*6)+'deg) rotateX('+(-py*6)+'deg) scale(1.02)';
-      if(ph) ph.style.transform='translate('+(px*18)+'px,'+(py*14)+'px)';});
-    c.addEventListener('mouseleave',function(){c.style.transform='';if(ph)ph.style.transform='';});
+      c.style.transform='perspective(900px) rotateY('+(px*4)+'deg) rotateX('+(-py*4)+'deg)';
+});
+    c.addEventListener('mouseleave',function(){c.style.transform='';});
   });
 })();
