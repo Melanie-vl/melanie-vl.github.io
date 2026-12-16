@@ -100,9 +100,9 @@ h2.section{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3
 .project .sub{font-family:var(--display);font-weight:300;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.15;margin:10px 0 0;display:flex;align-items:center;gap:14px}
 .project .sub::before{content:"";flex:none;width:18px;height:18px;background:var(--c)}
 .project .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:calc(var(--gutter) * 1.4);align-items:start}
-.facts{margin:0 0 24px;padding:0;display:grid;gap:6px}
-.facts div{display:flex;gap:10px;font-size:.98rem}
-.facts dt{color:var(--muted);min-width:4.2em}
+.facts{margin:0 0 24px;padding:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:.98rem}
+.facts div{display:contents}
+.facts dt{color:var(--muted)}
 .facts dd{margin:0}
 .copy p{margin:0 0 18px;max-width:60ch}
 .copy .soon{color:var(--muted);font-style:italic}
