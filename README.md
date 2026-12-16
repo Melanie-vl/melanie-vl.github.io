@@ -5,9 +5,9 @@ Tweetalige portfoliowebsite: Engels (Brits) in de hoofdmap, Nederlands in de map
 | Bestand | Inhoud |
 |---|---|
 | `index.html` | Startpagina: intro, tegels naar de categorieën, over mij, contact |
-| `festivals.html` | Festivals & cultuur: Parksessies 2026, Parksessies 2025, Sound of Alkmaar, Kunsttraject |
+| `festivals.html` | Muziek & festivals: Parksessies 2026, Parksessies 2025, Sound of Alkmaar |
 | `impact.html` | Impact & buurt: Kledingruilbeurzen, Appelboomdroom, Bingo & Bubbels, DJYOURSTRESSAWAY |
-| `games.html` | Games & educatie: Twist the Theory, Wannadobetter |
+| `games.html` | Educatie & games: Kunsttraject, Twist the Theory, Wannadobetter |
 | `business.html` | Zakelijk & politiek: Volt Nederland, Volt Europa, Healthy Worklife |
 | `culture.html`, `place-boost.html` | Doorverwijzing naar de nieuwe pagina's (voor oude links) |
 | `styles.css` | Vormgeving en kleuren |
