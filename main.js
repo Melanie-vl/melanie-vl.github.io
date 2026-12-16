@@ -24,6 +24,26 @@
     dlg.querySelector('.close').onclick=function(){dlg.close()};
     dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('lb'))dlg.close();});
     document.addEventListener('keydown',function(e){if(!dlg.open)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+    /* scroll with a mouse wheel or touchpad: one gesture = one photo */
+    var acc=0, locked=false, idle=null, maxLock=null;
+    var unlock=function(){locked=false;acc=0;clearTimeout(maxLock);};
+    dlg.addEventListener('wheel',function(e){
+      e.preventDefault();
+      var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+      if(e.deltaMode===1)d*=30;
+      clearTimeout(idle); idle=setTimeout(unlock,200);
+      if(locked)return;
+      acc+=d;
+      if(Math.abs(acc)>40){step(acc>0?1:-1);locked=true;acc=0;maxLock=setTimeout(unlock,900);}
+    },{passive:false});
+    /* swipe on a phone or tablet */
+    var tx=null, ty=null;
+    dlg.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+    dlg.addEventListener('touchend',function(e){
+      if(tx===null)return;
+      var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);
+    },{passive:true});
   }
 
   /* gentle depth on scroll: layers move at slightly different speeds */
