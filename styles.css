@@ -201,6 +201,34 @@ dialog::backdrop{background:rgba(255,255,255,.96)}
 .head-art.people .a img{object-position:50% 20%}
 .head-art.people .b{right:0;bottom:8%;width:52%;height:44%}
 
+/* ---- motion & polish ---- */
+.ticker{margin:0 calc(50% - 50vw);width:100vw;background:var(--ink);color:var(--paper);overflow:hidden;padding:22px 0}
+.ticker + .work{border-top:0}
+.ticker-track{display:flex;width:max-content;animation:tick 45s linear infinite}
+.ticker-track > div{display:flex;align-items:center;gap:36px;padding-right:36px}
+.ticker span{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1;white-space:nowrap;letter-spacing:-.01em}
+.ticker i{display:block;width:.9rem;height:.9rem;background:var(--c);flex:none}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+main{counter-reset:proj}
+.project{counter-increment:proj}
+.project > header::before{content:counter(proj,decimal-leading-zero);display:inline-block;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.08em;padding:4px 10px 2px;margin-bottom:14px;background:var(--c);color:var(--ink)}
+
+.cat .photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cat:hover .photo img,.cat:focus-visible .photo img{transform:scale(1.08)}
+
+@media (prefers-reduced-motion: no-preference){
+  .hero h1,.hero .lead,.hero .actions,.hero .portrait,.page-head > div:first-child,.page-head .head-art{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lead{animation-delay:.12s}
+  .hero .actions{animation-delay:.22s}
+  .hero .portrait,.page-head .head-art{animation-delay:.18s}
+  .js-reveal .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js-reveal .rv.in{opacity:1;transform:none}
+}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.cat .photo img{transition:none}}
+
 @media (max-width:960px){
   .cats{grid-template-columns:1fr 1fr;gap:56px 28px}
   .cats li{grid-column:span 1}
