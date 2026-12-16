@@ -66,6 +66,7 @@ h2.section{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3
 .work > p{max-width:56ch;margin:-12px 0 56px;color:var(--muted)}
 .cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 40px}
 .cats li{grid-column:span 2}
+.cats.four li{grid-column:span 3}
 .cat{position:relative;display:block;text-decoration:none;color:var(--ink);padding:72px 0 0 0}
 .cat .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:24px 26px;background:var(--c);margin:0}
 .cat .photo{position:absolute;top:0;right:22px;width:46%;aspect-ratio:4/3;z-index:2;box-shadow:0 20px 44px rgba(0,0,0,.22);overflow:hidden}
@@ -140,7 +141,7 @@ h2.section{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3
 /* more work strip on category pages */
 .more-work{padding:88px 0 96px;border-top:2px solid var(--ink)}
 .more-work h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0 0 28px}
-.minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
 .minis li{display:flex}
 .minis a{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:130px;padding:16px 18px;background:var(--c);color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.1;transition:transform .15s}
 .minis a span{font-family:var(--text);font-weight:400;font-size:.9rem}
@@ -169,7 +170,6 @@ dialog::backdrop{background:rgba(255,255,255,.96)}
 @media (max-width:960px){
   .cats{grid-template-columns:1fr 1fr;gap:56px 28px}
   .cats li{grid-column:span 1}
-  .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
   .nav ul{gap:18px}
