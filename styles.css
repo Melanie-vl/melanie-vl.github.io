@@ -190,6 +190,17 @@ dialog::backdrop{background:rgba(255,255,255,.96)}
   .quote blockquote{padding-left:22px}
 }
 
+/* about page */
+.page-actions{margin-top:28px}
+.about-page .skill-groups h3.first{margin-top:0}
+.about-page + .about-page .crowd{display:none}
+
+.head-art.people{aspect-ratio:1/1;max-width:560px;justify-self:end;width:100%}
+.head-art.people .block{inset:20% 4% 4% 22%}
+.head-art.people .a{width:50%;height:92%}
+.head-art.people .a img{object-position:50% 20%}
+.head-art.people .b{right:0;bottom:8%;width:52%;height:44%}
+
 @media (max-width:960px){
   .cats{grid-template-columns:1fr 1fr;gap:56px 28px}
   .cats li{grid-column:span 1}
