@@ -8,6 +8,7 @@
     var open=function(imgs,n){list=imgs;i=n;show();dlg.showModal();};
     document.querySelectorAll('[data-gallery]').forEach(function(g){
       var imgs=[].slice.call(g.querySelectorAll('img'));
+      g._open=function(n){open(imgs,n||0);};
       g.querySelectorAll('button').forEach(function(b,n){
         b.setAttribute('aria-label',(dlg.getAttribute('data-enlarge')||'Enlarge photo: ')+imgs[n].alt);
         b.addEventListener('click',function(){open(imgs,n);});
@@ -17,6 +18,14 @@
         all.textContent=(all.getAttribute('data-label')||'View all {n} photos').replace('{n}',imgs.length);
         all.addEventListener('click',function(){open(imgs,0);});
       }
+    });
+    /* cut-out stickers open the gallery at their own photo */
+    document.querySelectorAll('.stickers').forEach(function(box){
+      var g=box.parentNode.querySelector('[data-gallery]'); if(!g) return;
+      box.querySelectorAll('.st').forEach(function(b){
+        b.setAttribute('aria-label',(dlg.getAttribute('data-enlarge')||'Enlarge photo: ')+b.querySelector('img').alt);
+        b.addEventListener('click',function(){g._open(parseInt(b.getAttribute('data-photo'),10));});
+      });
     });
     var step=function(d){i=(i+d+list.length)%list.length;show();};
     dlg.querySelector('.prev').onclick=function(){step(-1)};

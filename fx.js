@@ -141,7 +141,7 @@
   var state=function(cls,text,color){ring.className='c-ring '+(cls||'');lab.textContent=text||'';ring.style.setProperty('--rc',color||'');};
   document.addEventListener('mouseover',function(e){
     var t=e.target, host=t.closest('[style*="--c"]'), c=host?getComputedStyle(host).getPropertyValue('--c').trim():'';
-    if(t.closest('.stage button,.all')) state('view',isNL?'Bekijk':'View',c);
+    if(t.closest('.stage button,.all,.st')) state('view',isNL?'Bekijk':'View',c);
     else if(t.closest('.cat')) state('view',isNL?'Open':'Open',c);
     else if(t.closest('a,button')) state('link','',c);
     else state('');

@@ -301,6 +301,24 @@ body::after{content:"";position:fixed;inset:-50%;z-index:98;pointer-events:none;
 .bc-mail{display:inline-flex;align-items:center;gap:.4em;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.6vw,2rem);color:var(--ink);text-decoration:none;padding:18px 30px 14px;background:var(--yellow)}
 .bc-mail:hover{background:var(--pink)}
 
+/* sticker collage: cut-outs from the event that open its photo gallery */
+.is-source{display:none}
+.stickers{position:relative;aspect-ratio:1/.92;margin:8px 0 0}
+.st-block{position:absolute;inset:20% 5% 18% 5%;background:var(--c)}
+.st{all:unset;position:absolute;cursor:zoom-in;transition:transform .45s cubic-bezier(.19,1,.22,1),filter .45s}
+.st img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.22))}
+.st:hover,.st:focus-visible{transform:translateY(-8px) scale(1.05) rotate(var(--r,0deg));z-index:9}
+.st:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* back row stands on the bottom edge of the colour block */
+.st-tap{left:3%;bottom:18%;width:23%;z-index:2}
+.st-dj{right:0;bottom:18%;width:46%;z-index:2}
+/* the band plays above, top right */
+.st-guitar{right:3%;top:0;width:44%;z-index:3;transform:rotate(5deg);--r:5deg}
+/* front row: the sofa on its rug, and a beer handed in from the side */
+.st-sofa{left:25%;bottom:0;width:48%;z-index:4}
+.st-beer{right:-3%;bottom:-2%;width:21%;z-index:5;transform:rotate(-12deg);--r:-12deg}
+@media (prefers-reduced-motion: reduce){.st{transition:none}.st:hover{transform:rotate(var(--r,0deg))}}
+
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.steps{grid-template-columns:1fr}.timeline::before,.timeline li::after{display:none}.timeline li{grid-template-columns:1fr;gap:2px}}
 
