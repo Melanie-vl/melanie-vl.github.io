@@ -167,6 +167,29 @@ dialog::backdrop{background:rgba(255,255,255,.96)}
 .lb .next{right:4px;top:50%;transform:translateY(-50%);font-size:2.4rem}
 .lb .count{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--muted);font-size:.9rem}
 
+/* key figures */
+.stats{padding:0 0 96px}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.stats li{border-top:8px solid var(--c);padding-top:16px}
+.stats strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.01em;margin-bottom:10px}
+.stats span{display:block;color:var(--muted);font-size:.98rem;max-width:24ch}
+/* skills in two groups */
+.skill-groups h3{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:36px 0 0}
+.skill-groups .skills{margin-top:12px}
+.skill-groups .langs{margin:28px 0 0;color:var(--muted)}
+/* recommendation */
+.quote{padding:96px 0;border-top:2px solid var(--ink)}
+.quote blockquote{margin:0;position:relative;max-width:900px;padding-left:40px;border-left:8px solid var(--yellow)}
+.quote p{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.35;margin:0 0 28px}
+.quote footer{color:var(--ink)}
+.quote footer strong{display:block;color:var(--ink);font-family:var(--display);font-size:1.1rem}
+.quote footer span{color:var(--muted);font-size:.98rem}
+@media (max-width:860px){
+  .stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quote{padding:72px 0}
+  .quote blockquote{padding-left:22px}
+}
+
 @media (max-width:960px){
   .cats{grid-template-columns:1fr 1fr;gap:56px 28px}
   .cats li{grid-column:span 1}
