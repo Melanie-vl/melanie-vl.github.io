@@ -91,3 +91,19 @@
   window.addEventListener('resize',update);
   update();
 })();
+
+/* fit poster titles: shrink until the longest word fits the card and the title stays in the top half */
+(function(){
+  var els=document.querySelectorAll('.wi-label b,.mq-t'); if(!els.length) return;
+  var fit=function(){
+    els.forEach(function(el){
+      el.style.fontSize='';
+      var card=el.closest('.wi-card,.mq-card'); if(!card||!card.offsetWidth) return;
+      var size=parseFloat(getComputedStyle(el).fontSize), maxH=card.offsetHeight*0.44, w=el.clientWidth, guard=40;
+      while(guard-- && size>10 && (el.scrollWidth>w+1 || el.offsetHeight>maxH)){size*=0.94;el.style.fontSize=size+'px';}
+    });
+  };
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('load',fit); window.addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(fit,150);});
+  fit();
+})();

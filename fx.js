@@ -142,7 +142,7 @@
   document.addEventListener('mouseover',function(e){
     var t=e.target, host=t.closest('[style*="--c"]'), c=host?getComputedStyle(host).getPropertyValue('--c').trim():'';
     if(t.closest('.stage button,.all,.st')) state('view',isNL?'Bekijk':'View',c);
-    else if(t.closest('.cat,.wi-list a,.wi-card')) state('view',isNL?'Open':'Open',c);
+    else if(t.closest('.cat,.wi-list a,.wi-card,.mq-card')) state('view',isNL?'Open':'Open',c);
     else if(t.closest('a,button')) state('link','',c);
     else state('');
   });
