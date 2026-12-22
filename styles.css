@@ -474,9 +474,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:98;pointer-events:none;
 .portrait .plane,.about .crowd::before,.head-art .block,.stage .block,.st-block{display:none}
 .portrait{margin:0}
 /* photos in black and white, colour on hover and in the viewer */
-.stage img,.head-art .ph img,.portrait img,.about .crowd img{filter:grayscale(1);transition:filter .5s ease}
-.stage button:hover img,.stage button:focus-visible img{filter:none}
-.portrait img{filter:none}
+.stage img,.head-art .ph img,.portrait img{filter:none}
 /* lighter type: bold only for the big headings */
 h2.section,.more-work h2,.foot-intro h2{font-family:var(--text);font-weight:400;letter-spacing:-.02em}
 h2.section{font-size:clamp(2.2rem,4.4vw,3.4rem)}
