@@ -107,3 +107,42 @@
   window.addEventListener('load',fit); window.addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(fit,150);});
   fit();
 })();
+
+
+/* endless poster row: drifts left-to-right by itself; a touchpad swipe, mouse wheel or drag moves it */
+(function(){
+  var mq=document.querySelector('.mq'); if(!mq) return;
+  var track=mq.querySelector('.mq-track'), set=track.querySelector('.mq-set');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x=0, v=0, auto=reduce?0:0.45, hover=false, drag=null, moved=0, last=performance.now();
+  var wrap=function(){var w=set.offsetWidth; if(!w) return; while(x>0) x-=w; while(x<=-w) x+=w;};
+  mq.addEventListener('mouseenter',function(){hover=true;});
+  mq.addEventListener('mouseleave',function(){hover=false;});
+  mq.addEventListener('wheel',function(e){
+    var dx=e.deltaX, dy=e.deltaY;
+    if(Math.abs(dx)>Math.abs(dy)*0.6 || e.shiftKey){
+      e.preventDefault(); e.stopPropagation();
+      var d=(e.shiftKey&&!dx?dy:dx)*(e.deltaMode===1?30:1);
+      v-=d*0.9; v=Math.max(-90,Math.min(90,v));
+    }
+  },{passive:false});
+  mq.addEventListener('pointerdown',function(e){if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,start:x};moved=0;});
+  window.addEventListener('pointermove',function(e){
+    if(!drag) return; var dx=e.clientX-drag.x;
+    if(Math.abs(dx)>4){mq.classList.add('dragging');}
+    moved=Math.max(moved,Math.abs(dx)); var nx=drag.start+dx; v=nx-x; x=nx;
+  });
+  window.addEventListener('pointerup',function(){if(!drag) return;drag=null;setTimeout(function(){mq.classList.remove('dragging');},0);});
+  mq.addEventListener('click',function(e){if(moved>6){e.preventDefault();moved=0;}},true);
+  mq.addEventListener('dragstart',function(e){e.preventDefault();});
+  (function loop(t){
+    var dt=Math.min(3,(t-last)/16.67); last=t;
+    if(!drag){
+      x+=v*dt; v*=Math.pow(0.9,dt);
+      if(Math.abs(v)<0.05) v=0;
+      if(!hover&&Math.abs(v)<1) x+=auto*dt;
+    }
+    wrap(); track.style.transform='translateX('+x+'px)';
+    requestAnimationFrame(loop);
+  })(last);
+})();
